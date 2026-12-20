@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MyShelf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="top-row">
+            <span class="brand">MyShelf</span>
+
+            <div class="search">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input type="search" id="searchInput" placeholder="Search your shelf" aria-label="Search">
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Change view">
+                <button id="viewBoard" class="active" aria-label="Board view" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <rect x="3" y="3" width="8" height="10" rx="2"></rect>
+                        <rect x="13" y="3" width="8" height="6" rx="2"></rect>
+                        <rect x="3" y="15" width="8" height="6" rx="2"></rect>
+                        <rect x="13" y="11" width="8" height="10" rx="2"></rect>
+                    </svg>
+                </button>
+                <button id="viewShelf" aria-label="Shelf view" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <rect x="4" y="5" width="4" height="12" rx="1"></rect>
+                        <rect x="10" y="3" width="4" height="14" rx="1"></rect>
+                        <rect x="16" y="6" width="4" height="11" rx="1"></rect>
+                        <rect x="2" y="19" width="20" height="2" rx="1"></rect>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="chips">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="book">Books</button>
+            <button class="chip" data-filter="film">Films</button>
+            <button class="chip" data-filter="playlist">Playlists</button>
+            <span class="sep"></span>
+            <select id="statusFilter" class="chip-select" aria-label="Filter by status"></select>
+            <select id="sortSelect" class="chip-select" aria-label="Sort items">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="title">Title A–Z</option>
+                <option value="rating">Highest rating</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <div id="itemList"></div>
+        <p id="emptyState" class="empty" hidden></p>
+    </main>
+
+    <button id="fab" class="fab" aria-label="Add item">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.5"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+        </svg>
+    </button>
+
+    <div id="backdrop" class="backdrop"></div>
+
+    <section id="detail" class="sheet" aria-label="Item details">
+        <button id="detailClose" class="close" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+        </button>
+        <div id="detailBody"></div>
+    </section>
+
+    <section id="formSheet" class="sheet" aria-labelledby="formTitle">
+        <h2 id="formTitle">Add Item</h2>
+        <form id="itemForm">
+            <label>Category
+                <select id="category">
+                    <option value="book">Book</option>
+                    <option value="film">Film</option>
+                    <option value="playlist">Playlist</option>
+                </select>
+            </label>
+
+            <label>Title
+                <input type="text" id="title" required>
+            </label>
+
+            <label>Cover / poster
+                <input type="file" id="imageFile" accept="image/*">
+            </label>
+
+            <label>Or paste an image URL
+                <input type="url" id="imageUrl" placeholder="https://...">
+            </label>
+
+            <div id="previewWrap" class="preview" hidden>
+                <img id="preview" alt="Cover preview">
+                <button type="button" id="removeImage" class="btn ghost small">Remove image</button>
+            </div>
+
+            <label id="linkField" hidden>Playlist link
+                <input type="url" id="link" placeholder="https://...">
+            </label>
+
+            <label>Status
+                <select id="status"></select>
+            </label>
+
+            <label>Notes
+                <textarea id="note" rows="2"></textarea>
+            </label>
+
+            <div class="actions">
+                <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
+                <button type="submit" class="btn primary">Save</button>
+            </div>
+        </form>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toastText"></span>
+        <button id="toastUndo" class="toast-btn">Undo</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
